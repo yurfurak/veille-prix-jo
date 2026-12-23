@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<!-- Cette règle interdit à la page d'envoyer quoi que ce soit ailleurs que sur son propre site, qui ne reçoit rien. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; script-src 'sha256-qXEZLXzN/CsML1RLQ/wVZP/dMgR+s5Mxt6msAGzEk/Q='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Veille des prix du Journal officiel</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Crect width='42' height='42' rx='9' fill='%230b6e6e'/%3E%3Crect x='10' y='6' width='22' height='30' rx='3' fill='%23fff'/%3E%3Cpath d='M14 12h14M14 16h10M14 24h14M14 28h14' stroke='%230b6e6e' stroke-width='2'/%3E%3C/svg%3E">
+<style>:root{--encre:#17263c;--discret:#55657a;--trait:#d5dde5;--fond:#f4f6f8;--action:#0b6e6e;--action-sombre:#085454;--bord:#9aa8b5}
+*{box-sizing:border-box}
+html{font-size:16px}
+body{margin:0;background:var(--fond);color:var(--encre);font-family:"Segoe UI",system-ui,-apple-system,"Open Sans",Roboto,Arial,sans-serif;line-height:1.5}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--encre);outline-offset:3px;border-radius:8px}
+[hidden]{display:none!important}
+header{background:#fff;border-bottom:1px solid var(--trait)}
+.barre{max-width:1240px;margin:auto;padding:12px 28px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.barre svg{width:42px;height:42px;flex:none}
+.barre h1{font-size:1.4rem;line-height:1.25;margin:0;font-weight:600}
+.barre p{margin:0;color:var(--discret);font-size:.95rem}
+nav{margin-left:auto;display:flex;gap:4px}
+nav button{border:0;background:none;padding:9px 18px;border-radius:8px;cursor:pointer;font-size:1.05rem}
+nav button:hover{background:#eef2f5}
+nav button[aria-current=page]{background:#ddeded;color:var(--action-sombre);font-weight:600}
+main{max-width:1240px;margin:auto;padding:16px 28px 40px}
+.bouton{border:1px solid var(--bord);background:#fff;border-radius:8px;padding:10px 18px;cursor:pointer}
+.bouton:hover{background:#e8edf1}
+.bouton.fort{background:var(--action);border-color:var(--action);color:#fff;font-weight:600}
+.bouton.fort:hover{background:var(--action-sombre)}
+.bandeau{background:#e9edf1;border-radius:10px;padding:10px 20px;margin-bottom:12px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.etat{border-radius:10px;padding:14px 20px;margin-bottom:12px;display:flex;gap:18px;align-items:center}
+.etat svg{width:44px;height:44px;flex:none}
+.etat h2{font-size:1.3rem;margin:0;font-weight:600;line-height:1.3}
+.etat p{margin:2px 0 0}
+.etat.ok{background:#e4f3e9}.etat.lire{background:#fff0c7}.etat.info{background:#e3ecf8}.etat.erreur{background:#fbe4e4}
+.tuiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.tuile{display:flex;align-items:center;gap:14px;text-align:left;background:#fff;border:2px solid var(--trait);border-radius:10px;padding:10px 14px;cursor:pointer}
+.tuile:hover{border-color:var(--bord)}
+.tuile[aria-pressed=true]{border-color:var(--action);background:#eff7f7}
+.tuile b{font-size:2rem;line-height:1.2;font-weight:600;font-variant-numeric:tabular-nums}
+.outils{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:8px}
+.outils h2{font-size:1.2rem;font-weight:600;margin:0}
+.outils label{display:flex;gap:10px;align-items:center}
+input[type=search],input[type=date]{border:1px solid var(--bord);background:#fff;border-radius:6px;padding:8px 10px}
+input[type=search]{width:240px}
+.liste{background:#fff;border:1px solid var(--trait);border-radius:10px;overflow:hidden}
+.rang{display:grid;grid-template-columns:minmax(0,3fr) 112px 124px 176px minmax(0,2.6fr);gap:0 14px;padding:11px 20px;width:100%;text-align:left}
+.titres{border-bottom:1px solid var(--trait);color:var(--discret);font-size:.88rem;align-items:end;line-height:1.35}
+.ligne{border-bottom:1px solid #e6ebf0}
+.ligne:last-child{border-bottom:0}
+.ligne>button{border:0;background:none;cursor:pointer}
+.ligne>button:hover{background:#f4f7f9}
+.ligne>button:focus-visible{outline-offset:-3px}
+.ligne.ouverte,.ligne.ouverte>button:hover{background:#eff7f7}
+.ligne .nom{font-weight:600;overflow-wrap:anywhere}
+.petit{color:var(--discret);font-size:.88rem}
+.rang .petit{display:block;font-weight:400}
+.prix{font-weight:600}
+.phrase{display:inline-block;border-radius:6px;padding:6px 12px}
+.bas{background:#fde6d6;color:#8a3400}.haut{background:#e3ecf8;color:#1d4a87}.verifier{background:#fff0c7;color:#6b4b00}.egal,.inconnu{background:#e9edf1;color:#435164}
+.neuf{display:inline-block;background:#e4f3e9;color:#1e6b3a;border-radius:6px;padding:1px 8px;font-size:.85rem;font-weight:600;margin-left:8px;white-space:nowrap}
+.plus{padding:0 20px 16px;max-width:900px}
+.plus p{margin:0 0 10px}
+.vide{padding:56px 20px;text-align:center;color:var(--discret)}
+.pied{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.pied span{margin-left:auto;color:var(--discret)}
+.carte{background:#fff;border:1px solid var(--trait);border-radius:10px;padding:20px 24px;margin:0 auto 14px;max-width:940px}
+.carte h2{font-size:1.2rem;font-weight:600;margin:0 0 6px}
+.carte p{margin:6px 0;max-width:780px}
+.carte .actions{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;align-items:center}
+.carte.survol{border-color:var(--action);box-shadow:0 0 0 2px var(--action)}
+.message{font-weight:600}
+.message.rate{color:#9b1c1c}
+.couleurs{display:grid;grid-template-columns:max-content 1fr;gap:10px 24px;align-items:center;margin-top:10px}
+.couleurs div:nth-child(even){max-width:620px}
+dl{margin:6px 0}dt{font-weight:600;margin-top:10px}dd{margin:0;max-width:780px}
+.case{display:flex;gap:10px;align-items:flex-start}
+.case input{width:20px;height:20px;margin-top:2px;accent-color:var(--action)}
+@media(max-width:900px){
+ main,.barre{padding-left:16px;padding-right:16px}nav{margin-left:0}
+ .tuiles{grid-template-columns:repeat(2,1fr)}
+ .titres{display:none}
+ .rang{grid-template-columns:1fr 1fr;gap:6px 14px}
+ .rang .c1,.rang .c5{grid-column:1/-1}
+ .rang [data-t]::before{content:attr(data-t);display:block;font-size:.8rem;font-weight:400;color:var(--discret)}
+ .couleurs{grid-template-columns:1fr;gap:4px}.couleurs div:nth-child(even){margin-bottom:10px}
+}
+</style>
+</head>
+<body>
+<header><div class="barre">
+  <svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="9" fill="#0b6e6e"/><rect x="10" y="6" width="22" height="30" rx="3" fill="#fff"/><path d="M14 12h14M14 16h10M14 24h14M14 28h14" stroke="#0b6e6e" stroke-width="2" fill="none"/></svg>
+  <div><h1>Veille des prix du Journal officiel</h1><p>Les prix de médicaments qui changent pour vos produits</p></div>
+  <nav aria-label="Pages"><button id="onglet-accueil" type="button" aria-current="page">Accueil</button><button id="onglet-fichiers" type="button">Mes fichiers</button><button id="onglet-aide" type="button">Aide</button></nav>
+</div></header>
+<main>
+  <section id="page-accueil">
+    <div class="bandeau" id="bandeau" hidden><span id="bandeau-texte"></span><button class="bouton" id="bandeau-bouton" type="button"></button></div>
+    <div class="etat info" id="etat" role="status"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" id="etat-rond"/><path id="etat-signe" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h2 id="etat-titre">Chargement des prix</h2><p id="etat-texte"></p></div></div>
+    <div id="resultats" hidden>
+      <div class="tuiles" id="tuiles">
+        <button class="tuile" type="button" data-filtre="tout" aria-pressed="true"><b>0</b><span>prix concernent vos produits</span></button>
+        <button class="tuile" type="button" data-filtre="nouveaux" aria-pressed="false"><b>0</b><span>publiés ces 7 derniers jours</span></button>
+        <button class="tuile" type="button" data-filtre="bas" aria-pressed="false"><b>0</b><span>plus bas que votre prix payé</span></button>
+        <button class="tuile" type="button" data-filtre="verifier" aria-pressed="false"><b>0</b><span>à vérifier vous-même</span></button>
+      </div>
+      <div class="outils"><h2 id="liste-titre"></h2><label>Chercher un médicament <input type="search" id="recherche" autocomplete="off"></label></div>
+      <div class="liste">
+        <div class="rang titres"><span>Médicament (cliquez pour en savoir plus)</span><span>À partir du</span><span>Prix payé pour une unité</span><span>Nouveau prix pour une unité</span><span>Ce que cela veut dire</span></div>
+        <div id="lignes"></div>
+      </div>
+      <div class="pied"><button class="bouton" id="excel" type="button">Télécharger en Excel</button><button class="bouton" id="suite" type="button" hidden>Afficher la suite</button><span id="compte"></span></div>
+    </div>
+    <div id="depart" hidden>
+      <div class="carte"><h2>Pour commencer</h2>
+        <p>Choisissez la liste de vos produits. La page la compare aux prix du Journal officiel, sur cet ordinateur, sans l'envoyer.</p>
+        <div class="actions"><button class="bouton fort" id="depart-choisir" type="button">Choisir ma liste de produits</button><button class="bouton" id="depart-exemple" type="button">Voir un exemple</button></div></div>
+    </div>
+  </section>
+
+  <section id="page-fichiers" hidden>
+    <div class="carte" id="carte-produits"><h2>1. La liste des produits</h2>
+      <p>C'est le fichier Excel (.xlsx) ou CSV exporté de votre logiciel de pharmacie. Il doit contenir au moins les colonnes N° Pdt, Référence, Nom, Fournisseur, UCD&nbsp;13 et CIP&nbsp;13.</p>
+      <p class="message" id="nom-produits"></p>
+      <div class="actions"><button class="bouton fort" id="choisir-produits" type="button">Choisir le fichier</button><span class="petit">ou déposez le fichier ici</span></div></div>
+    <div class="carte" id="carte-puht"><h2>2. Les prix payés (PUHT)</h2>
+      <p>Ce fichier est facultatif. Il sert à comparer le nouveau prix officiel au prix que vous payez. Il doit contenir une colonne PUHT (prix unitaire hors taxes) et une colonne N° Pdt, Référence, UCD&nbsp;13 ou CIP&nbsp;13.</p>
+      <p class="message" id="nom-puht"></p>
+      <div class="actions"><button class="bouton" id="choisir-puht" type="button">Choisir le fichier</button><span class="petit">ou déposez le fichier ici</span></div></div>
+    <div class="carte"><h2>3. Retrouver mes fichiers la prochaine fois</h2>
+      <label class="case"><input type="checkbox" id="garder" checked><span>Garder une copie de mes fichiers dans ce navigateur, sur cet ordinateur. À la prochaine ouverture, les résultats s'affichent tout de suite.</span></label>
+      <p>Toute personne qui utilise votre session Windows pourra voir ces résultats. Décochez la case sur un ordinateur partagé.</p>
+      <div class="actions"><button class="bouton" id="oublier" type="button">Effacer mes fichiers de ce navigateur</button><span id="oublier-message" class="message" role="status"></span></div></div>
+    <div class="carte"><h2>4. À partir de quelle date ?</h2>
+      <p>La page montre les prix qui s'appliquent à cette date ou après.</p>
+      <div class="actions"><input type="date" id="depuis" aria-label="Prix applicables à partir du"></div></div>
+  </section>
+
+  <section id="page-aide" hidden>
+    <div class="carte"><h2>À quoi sert cette page ?</h2><p>Le Journal officiel publie les nouveaux prix des médicaments, mélangés à beaucoup d'autres textes. Cette page les relève chaque nuit et garde seulement ceux qui concernent vos produits. Elle compare ensuite chaque nouveau prix à celui que vous payez.</p></div>
+    <div class="carte"><h2>Que faire chaque jour ?</h2><p>1. Ouvrez la page. Les prix sont déjà à jour.</p><p>2. Regardez la case « publiés ces 7 derniers jours ».</p><p>3. Lisez aussi la case « à vérifier vous-même » : la page y range les cas qu'elle ne peut pas trancher.</p><p>Pensez à choisir de nouveau votre liste de produits quand vous en exportez une plus récente.</p></div>
+    <div class="carte"><h2>Que veulent dire les couleurs ?</h2><div class="couleurs">
+      <div><span class="phrase bas">20 % plus bas</span></div><div>Le nouveau prix officiel est plus bas que le prix que vous payez.</div>
+      <div><span class="phrase haut">10 % plus haut</span></div><div>Le nouveau prix officiel est plus haut que le prix que vous payez. C'est fréquent pour les prix de ville, car l'hôpital négocie.</div>
+      <div><span class="phrase verifier">À vérifier</span></div><div>La page a un doute. Lisez l'explication, puis le texte officiel si besoin.</div>
+      <div><span class="phrase egal">Même prix, ou pas de comparaison</span></div><div>Le prix ne change pas pour vous, ou il manque une information pour comparer.</div></div></div>
+    <div class="carte"><h2>Mes fichiers sont-ils envoyés sur internet ?</h2><p>Non. Votre navigateur les lit sur cet ordinateur et la page ne les envoie nulle part. Une règle inscrite dans son code lui interdit aussi de contacter un autre site. Le site lui-même ne contient que des prix publics.</p></div>
+    <div class="carte"><h2>Les mots à connaître</h2><dl>
+      <dt>Prix payé (PUHT)</dt><dd>Le prix unitaire hors taxes que paie l'hôpital pour un comprimé, un flacon ou une seringue.</dd>
+      <dt>CEPS</dt><dd>Le comité économique des produits de santé. Il fixe avec les laboratoires les prix publiés au Journal officiel.</dd>
+      <dt>Code UCD et code CIP</dt><dd>Deux numéros à 13 chiffres. Le code UCD désigne une unité du médicament, le code CIP désigne une boîte. La page les utilise pour reconnaître vos produits.</dd>
+      <dt>Liste en sus</dt><dd>Les médicaments coûteux que l'Assurance maladie rembourse à l'hôpital en plus du séjour du patient.</dd>
+      <dt>Rétrocession</dt><dd>La délivrance, par la pharmacie de l'hôpital, de médicaments à des patients qui rentrent chez eux.</dd></dl></div>
+    <div class="carte"><h2>Ce que la page ne sait pas faire</h2><p>Elle reconnaît un produit par son code UCD ou CIP. Un produit sans code ne peut pas être reconnu avec certitude. Les archives lues commencent le 8 novembre 2026 : un prix publié avant, pour une date postérieure au 2 janvier 2027, peut manquer.</p></div>
+  </section>
+  <input type="file" id="fichier" accept=".xlsx,.csv" hidden>
+</main>
+<script>'use strict';
+/* Veille des prix du Journal officiel.
+   Les prix publics viennent de prix.json, mis à jour chaque nuit.
+   Les fichiers de l'utilisateur sont lus dans le navigateur et ne sont envoyés nulle part. */
+
+const $ = id => document.getElementById(id);
+const SEMAINE = 7 * 864e5;
+let prix = null, exemple = false, resultat = null, filtre = 'tout', ouverte = -1, limite = 200;
+let produits = null, puht = null;             // { nom, date, lignes } et { nom, date, lien, prix }
+
+/* ------------------------------------------------------------------ petites fonctions */
+const sansAccent = s => String(s ?? '').normalize('NFD').replace(/\p{Mn}/gu, '').toUpperCase();
+const nomSimple = s => sansAccent(s).replace(/[^A-Z0-9]+/g, ' ').trim();
+const texte = v => v === null || v === undefined ? '' : String(v).trim();
+const dateFr = iso => iso ? iso.slice(0, 10).split('-').reverse().join('/') : '';
+const jourLong = iso => new Date(iso.slice(0, 10) + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).replace(/ 1 /, ' 1er ');
+const isoLocal = d => new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+const euros = v => v === null || v === undefined ? '' : v.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 4 }) + ' €';
+const nombre = v => v.toLocaleString('fr-FR', { maximumFractionDigits: 1 });
+const lien = id => 'https://www.legifrance.gouv.fr/jorf/id/JORFTEXT' + String(id).padStart(12, '0');
+const noeud = (nom, classe, contenu) => { const e = document.createElement(nom); if (classe) e.className = classe; if (contenu !== undefined) e.textContent = contenu; return e; };
+
+/* ------------------------------------------------------------------ lecture d'un fichier Excel ou CSV */
+class Refus extends Error { }
+
+async function decompresser(octets) {
+  return new Uint8Array(await new Response(new Blob([octets]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+}
+
+async function ouvrirZip(tampon) {
+  const v = new DataView(tampon), o = new Uint8Array(tampon), utf8 = new TextDecoder();
+  let fin = -1;
+  for (let i = o.length - 22; i >= Math.max(0, o.length - 65557); i--) if (v.getUint32(i, true) === 0x06054b50) { fin = i; break; }
+  if (fin < 0) throw new Refus("Ce fichier n'est pas un classeur Excel au format .xlsx. Ouvrez-le dans Excel et enregistrez-le au format « Classeur Excel (.xlsx) ».");
+  const fiches = new Map();
+  for (let p = v.getUint32(fin + 16, true), n = v.getUint16(fin + 10, true); n > 0; n--) {
+    const lNom = v.getUint16(p + 28, true), nom = utf8.decode(o.subarray(p + 46, p + 46 + lNom));
+    fiches.set(nom, { methode: v.getUint16(p + 10, true), taille: v.getUint32(p + 20, true), debut: v.getUint32(p + 42, true) });
+    p += 46 + lNom + v.getUint16(p + 30, true) + v.getUint16(p + 32, true);
+  }
+  return async nom => {
+    const f = fiches.get(nom); if (!f) return null;
+    const d = f.debut + 30 + v.getUint16(f.debut + 26, true) + v.getUint16(f.debut + 28, true);
+    const brut = o.subarray(d, d + f.taille);
+    return new DOMParser().parseFromString(utf8.decode(f.methode ? await decompresser(brut) : brut), 'application/xml');
+  };
+}
+
+const balises = (n, nom) => n.getElementsByTagNameNS('*', nom);
+
+/* Rend les lignes de la première feuille dont les dix premières lignes contiennent une ligne de titres acceptée. */
+async function lireXlsx(tampon, accepter) {
+  const lire = await ouvrirZip(tampon);
+  const partagees = [], ss = await lire('xl/sharedStrings.xml');
+  if (ss) for (const si of balises(ss, 'si')) {
+    let t = '';
+    for (const x of balises(si, 't')) if (x.parentNode.localName !== 'rPh') t += x.textContent;
+    partagees.push(t);
+  }
+  const classeur = await lire('xl/workbook.xml'), liens = await lire('xl/_rels/workbook.xml.rels');
+  if (!classeur || !liens) throw new Refus('Ce classeur Excel est illisible.');
+  const cibles = {};
+  for (const r of balises(liens, 'Relationship')) cibles[r.getAttribute('Id')] = r.getAttribute('Target');
+  for (const f of balises(classeur, 'sheet')) {
+    let c = cibles[f.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id')];
+    if (!c) continue;
+    c = c.startsWith('/') ? c.slice(1) : 'xl/' + c;
+    const x = await lire(c); if (!x) continue;
+    let titres = null, rang = 0; const lignes = [];
+    for (const r of balises(x, 'row')) {
+      if (++rang > 10 && !titres) break;
+      const cellules = []; let pos = -1;
+      for (const k of r.children) {
+        if (k.localName !== 'c') continue;
+        const ref = k.getAttribute('r');
+        if (ref) { pos = 0; for (const ch of ref) { const n = ch.charCodeAt(0) - 64; if (n > 0 && n < 27) pos = pos * 26 + n; } pos--; } else pos++;
+        const type = k.getAttribute('t'); let brut = '';
+        for (const e of k.children) if (e.localName === 'v' || e.localName === 'is') brut = e.textContent;
+        if (brut === '') continue;
+        cellules[pos] = type === 's' ? partagees[+brut] : (!type || type === 'n') ? +brut : brut;
+      }
+      if (!titres) { if (accepter(cellules.map(texte))) titres = cellules.map(texte); continue; }
+      if (cellules.length) lignes.push(cellules);
+    }
+    if (titres) return { titres, lignes };
+  }
+  return null;
+}
+
+function lireCsv(tampon, accepter) {
+  let t;
+  try { t = new TextDecoder('utf-8', { fatal: true }).decode(tampon); } catch { t = new TextDecoder('windows-1252').decode(tampon); }
+  t = t.replace(/^\uFEFF/, '');
+  const premiere = t.split('\n', 1)[0], sep = [';', '\t', ','].sort((a, b) => premiere.split(b).length - premiere.split(a).length)[0];
+  const lignes = [[]]; let champ = '', guillemets = false;
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (guillemets) { if (c === '"') { if (t[i + 1] === '"') { champ += '"'; i++; } else guillemets = false; } else champ += c; }
+    else if (c === '"') guillemets = true;
+    else if (c === sep || c === '\n') { lignes[lignes.length - 1].push(champ.replace(/\r$/, '')); champ = ''; if (c === '\n') lignes.push([]); }
+    else champ += c;
+  }
+  lignes[lignes.length - 1].push(champ.replace(/\r$/, ''));
+  for (let i = 0; i < Math.min(10, lignes.length); i++) if (accepter(lignes[i].map(texte))) return { titres: lignes[i].map(texte), lignes: lignes.slice(i + 1).filter(l => l.some(x => x !== '')) };
+  return null;
+}
+
+async function lireTableau(fichier, accepter) {
+  const tampon = await fichier.arrayBuffer();
+  if (/\.csv$/i.test(fichier.name)) return lireCsv(tampon, accepter);
+  if (/\.xlsx$/i.test(fichier.name)) return lireXlsx(tampon, accepter);
+  throw new Refus('Il faut un fichier .xlsx ou .csv.');
+}
+
+/* ------------------------------------------------------------------ liste des produits et prix payés */
+const COLONNES = ['N° Pdt', 'Référence', 'Nom', 'Fournisseur', 'UCD 13', 'CIP 13'];
+const code13 = v => { const t = texte(v); return /^\d{13}$/.test(t) ? t : ''; };
+
+async function lireProduits(fichier) {
+  const voulu = COLONNES.map(nomSimple);
+  const r = await lireTableau(fichier, n => { const s = n.map(nomSimple); return voulu.every(c => s.includes(c)); });
+  if (!r) throw new Refus(`Le fichier « ${fichier.name} » n'est pas la liste des produits, ou il lui manque des colonnes. Il doit contenir : ${COLONNES.join(', ')}.`);
+  const s = r.titres.map(nomSimple), [iN, iR, iNom, iF, iU, iC] = voulu.map(c => s.indexOf(c)), iT = s.indexOf('T2A');
+  const lignes = r.lignes.map(l => ({ pdt: texte(l[iN]), ref: texte(l[iR]), nom: texte(l[iNom]), four: texte(l[iF]), ucd: code13(l[iU]), cip: code13(l[iC]), t2a: iT < 0 ? '' : texte(l[iT]) })).filter(p => p.pdt || p.ref || p.nom);
+  if (!lignes.length) throw new Refus(`Le fichier « ${fichier.name} » ne contient aucun produit.`);
+  return { nom: fichier.name, date: fichier.lastModified, lignes };
+}
+
+const LIENS = [['pdt', /^(N|NO|NUM|NUMERO) (DE )?(PDT|PRODUIT)$|^(PDT|ID PRODUIT)$/], ['ref', /^(REFERENCE|REF)( (PRODUIT|PDT|INTERNE))?$|^CODE (PRODUIT|PDT)$/], ['ucd', /^(CODE )?UCD( ?13)?$/], ['cip', /^(CODE )?CIP( ?13)?$/]];
+function colonnePrix(noms) {
+  const s = noms.map(nomSimple), exact = s.map((n, i) => /^(PUHT|PU HT|P U H T)$/.test(n) ? i : -1).filter(i => i >= 0);
+  return exact.length ? exact : s.map((n, i) => /\bPU ?HT\b|\bP U H T\b|PRIX UNITAIRE (HT|H T|HORS TAXES?)\b/.test(n) ? i : -1).filter(i => i >= 0);
+}
+function colonneLien(noms) {
+  const s = noms.map(nomSimple);
+  for (const [cle, motif] of LIENS) { const i = s.findIndex(n => motif.test(n)); if (i >= 0) return { cle, i }; }
+  return null;
+}
+function enPrix(v) {
+  if (typeof v === 'number') return v;
+  const t = texte(v).replace(/[\s\u00A0\u202F€]/g, '').replace(',', '.');
+  return /^\d+(\.\d+)?$/.test(t) ? +t : NaN;
+}
+
+async function lirePuht(fichier) {
+  const r = await lireTableau(fichier, n => colonnePrix(n).length > 0 && colonneLien(n) !== null);
+  if (!r) throw new Refus(`Le fichier « ${fichier.name} » n'est pas le bon, ou il lui manque une colonne. Il doit contenir une colonne PUHT et une colonne qui identifie le produit, par exemple N° Pdt.`);
+  const c = colonnePrix(r.titres);
+  if (c.length > 1) throw new Refus(`Plusieurs colonnes de « ${fichier.name} » ressemblent à un prix payé : ${c.map(i => r.titres[i]).join(', ')}. Gardez-en une seule, nommée PUHT.`);
+  const l = colonneLien(r.titres), prixPayes = {};
+  for (const x of r.lignes) {
+    const k = texte(x[l.i]), v = enPrix(x[c[0]]);
+    if (!k || !(v > 0)) continue;
+    const t = prixPayes[k] = prixPayes[k] || [];
+    if (!t.includes(v)) t.push(v);
+  }
+  if (!Object.keys(prixPayes).length) throw new Refus(`Le fichier « ${fichier.name} » ne contient aucun prix payé.`);
+  return { nom: fichier.name, date: fichier.lastModified, lien: l.cle, prix: prixPayes };
+}
+
+/* ------------------------------------------------------------------ rapprochement */
+function dosage(n) {
+  const m = /(\d[\d ]*(?:[.,]\d+)?)\s*(MICROGRAMMES?|MCG|µG|ΜG|MG|G|UI|UNITES|U|MBQ|GBQ|MMOL|%)(?![A-Z])/.exec(n);
+  if (!m) return '';
+  let u = m[2];
+  if (u !== 'MG' && /^(MICROGRAMMES?|MCG|.G)$/.test(u) && u !== 'G') u = 'MCG';
+  if (/^(U|UNITES)$/.test(u)) u = 'UI';
+  return m[1].replace(/ /g, '').replace(/,/g, '.') + u;
+}
+
+function comparer(l, p) {
+  const r = { puht: null, ecart: null, sens: 'inconnu', phrase: '', notes: [] };
+  const unite = l.unite ?? null;
+  if (unite === null) r.notes.push("Le libellé du Journal officiel ne dit pas clairement combien d'unités contient la boîte : le prix d'une unité est à calculer à la main.");
+  else if (l.boite) r.notes.push(`Le prix d'une unité est le prix fabricant hors taxes (PFHT) divisé par ${l.boite}, le nombre d'unités de la boîte.`);
+  if (l.type === 'UCD' && l.plv !== undefined && l.cession !== undefined && l.plv !== l.cession) r.notes.push('Le prix de cession est différent du prix limite de vente : la comparaison utilise le prix limite de vente.');
+  if (!puht) { r.phrase = "Prix payé inconnu : ajoutez le fichier des prix payés."; return r; }
+  const v = puht.prix[p[puht.lien]] || [];
+  if (!v.length) { r.phrase = 'Comparaison impossible : aucun prix payé trouvé pour ce produit.'; return r; }
+  if (v.length > 1) { r.phrase = 'Comparaison impossible : plusieurs prix payés différents pour ce produit.'; r.notes.push(`Prix trouvés dans votre fichier : ${[...v].sort((a, b) => a - b).map(euros).join(' ; ')}.`); return r; }
+  r.puht = v[0];
+  if (unite === null) { r.phrase = "Comparaison impossible : le nombre d'unités de la boîte n'est pas clair."; return r; }
+  const e = r.ecart = unite / r.puht - 1;
+  if (r.puht >= 3 * unite) {
+    r.sens = 'verifier'; r.phrase = 'À vérifier : le prix payé est au moins trois fois plus haut que le nouveau prix. Il porte peut-être sur une autre quantité.';
+    if (l.boite && Math.abs(r.puht / l.pfht - 1) <= 0.3) r.notes.push('Le prix payé est proche du prix de la boîte entière.');
+  } else if (Math.abs(e) <= 0.0005) { r.sens = 'egal'; r.phrase = 'Même prix que celui payé.'; }
+  else if (e >= 1) { r.sens = 'haut'; r.phrase = `${nombre(1 + e)} fois le prix payé.`; }
+  else {
+    const a = Math.abs(100 * e); r.sens = e < 0 ? 'bas' : 'haut';
+    r.phrase = `${a >= 10 ? Math.round(a) : nombre(a)} % plus ${r.sens} que le prix payé.`;
+  }
+  return r;
+}
+
+const RANG = { bas: 0, verifier: 1, haut: 2, egal: 3, inconnu: 4 };
+const comparerTextes = (a, b) => a < b ? -1 : a > b ? 1 : 0;
+
+function rapprocher() {
+  const depuis = $('depuis').value || prix.prix_depuis;
+  const ucd = new Map(), cip = new Map();
+  const ranger = (m, k, p) => { if (k) { const t = m.get(k); if (t) t.push(p); else m.set(k, [p]); } };
+  for (const p of produits.lignes) { ranger(ucd, p.ucd, p); ranger(cip, p.cip, p); }
+  const chercher = l => (l.type === 'UCD' ? ucd.get(l.code) : l.type === 'CIP' ? cip.get(l.code) : null) || [];
+  const lignes = [], verif = [], restantes = [], parProduit = new Map();
+  const cas = (p, l, pourquoi) => verif.push({ p, l, nom: p ? p.nom : l.titre, ref: p ? p.ref : '', officiel: p ? l.nom : '', pourquoi, id: l.id, jo: l.jo });
+  for (const l of prix.lignes) {
+    const t = chercher(l);
+    if (!l.date) { for (const p of t) cas(p, l, "Le Journal officiel publie un prix pour cette référence, mais aucune date d'effet n'a été trouvée dans le texte. Elle est à lire dans le texte lui-même."); continue; }
+    if (l.date < depuis) continue;
+    if (!t.length) { restantes.push(l); continue; }
+    for (const p of t) {
+      const r = { p, l, autres: t.filter(x => x !== p).map(x => x.ref), ...comparer(l, p) };
+      lignes.push(r);
+      const k = parProduit.get(p); if (k) k.push(r); else parProduit.set(p, [r]);
+    }
+  }
+  const recent = isoLocal(new Date(Date.now() - SEMAINE));
+  for (const r of lignes) {
+    const n = [`Type de prix : ${r.l.genre.charAt(0).toLowerCase() + r.l.genre.slice(1)}.`, ...r.notes];
+    if (r.l.remarque) n.push(r.l.remarque);
+    if (r.l.tr !== undefined && r.p.t2a === '0') n.push('Le Journal officiel publie un tarif de responsabilité pour ce code, alors que la colonne T2A de votre liste vaut 0.');
+    if (r.autres.length) n.push(`Le même code ${r.l.type} 13 correspond aussi à la référence ${r.autres.join(', ')} de votre liste.`);
+    if (parProduit.get(r.p).length > 1) n.push(`Ce produit figure sur ${parProduit.get(r.p).length} lignes, car plusieurs prix ou plusieurs dates sont publiés pour lui.`);
+    n.push(`Publié au Journal officiel du ${dateFr(r.l.jo)}. Nom au Journal officiel : ${r.l.nom}${r.l.labo ? ' (' + r.l.labo + ')' : ''}.`);
+    r.explication = n.join(' ');
+    r.nouveau = r.l.jo >= recent;
+    if (r.l.corrige) cas(r.p, r.l, `Un avis modificatif publié au Journal officiel du ${r.l.corrige} corrige ce prix, ce libellé ou cette date. La correction est appliquée : elle est à relire.`);
+  }
+  for (const l of prix.remplacees) if (l.date >= depuis) for (const p of chercher(l)) cas(p, l, `Deux textes publient un prix pour ce code à la même date d'effet. La liste garde le plus récent. L'autre texte donnait ${euros(l.unite ?? l.pfht)}.`);
+  for (const r of prix.radiations) if (!r.date || r.date >= depuis) for (const p of ucd.get(r.code) || []) cas(p, r, `Ce médicament est retiré de la liste en sus${r.date ? ' à partir du ' + dateFr(r.date) : ''}. L'hôpital ne pourra plus le facturer en plus du séjour.`);
+
+  // Produits proches : même nom et même dosage, mais code différent ou absent.
+  const index = new Map();
+  for (const p of produits.lignes) {
+    if (parProduit.has(p)) continue;
+    const n = sansAccent(p.nom);
+    if (n.startsWith('PREP') || n.includes('ESSAI CLINIQUE')) continue;
+    const d = dosage(n); if (!d) continue;
+    for (const mot of new Set(n.match(/[A-Z]{4,}/g) || [])) ranger(index, mot + '|' + d, p);
+  }
+  const proches = new Map();
+  for (const l of restantes) {
+    const n = sansAccent(l.nom), mot = (/^[A-Z]{4,}/.exec(n) || [''])[0], d = dosage(n), candidats = index.get(mot + '|' + d);
+    if (!mot || !d || !candidats) continue;
+    const parenthese = (/\(([^()]*)\)/.exec(n) || ['', ''])[1];
+    const marque = l.type === 'CIP' && /[A-Z]{4,}/.test(parenthese) && !parenthese.includes(mot);
+    const labo = (/[A-Z]{3,}/.exec(sansAccent(l.labo)) || [''])[0];
+    for (const p of candidats) {
+      const meme = labo && sansAccent(p.four).includes(labo), sansCode = !(l.type === 'UCD' ? p.ucd : p.cip);
+      if (!meme && !marque && l.type) continue;
+      const score = meme && l.type && sansCode ? 3 : meme ? 2 : !l.type ? 1 : 0;
+      if (proches.has(p) && proches.get(p).score >= score) continue;
+      const pourquoi = !l.type ? "Le Journal officiel fixe un tarif unifié pour un groupe générique dont le nom et le dosage correspondent à ce produit. Le texte ne donne pas de code : l'appartenance à ce groupe est à confirmer."
+        : meme && sansCode ? `Le nom, le dosage et le laboratoire correspondent, mais votre liste ne donne pas de code ${l.type} 13 pour ce produit. Ce prix le concerne donc probablement : c'est à confirmer.`
+        : meme ? "Le nom, le dosage et le laboratoire correspondent, mais le code est différent : il s'agit sans doute d'une autre présentation, par exemple un conditionnement hospitalier."
+        : "La marque et le dosage correspondent, mais ni le code ni le fournisseur ne sont les mêmes : il s'agit sans doute d'un autre produit.";
+      proches.set(p, { score, l, pourquoi });
+    }
+  }
+  for (const [p, x] of [...proches].sort((a, b) => b[1].score - a[1].score || comparerTextes(a[0].nom, b[0].nom))) cas(p, x.l, x.pourquoi);
+  for (const t of prix.textes) cas(null, t, t.pourquoi);
+
+  lignes.sort((a, b) => RANG[a.sens] - RANG[b.sens] || comparerTextes(a.p.nom.toUpperCase(), b.p.nom.toUpperCase()) || comparerTextes(a.l.date, b.l.date));
+  for (const r of lignes) r.cherche = sansAccent(`${r.p.nom} ${r.p.ref} ${r.p.four} ${r.l.nom}`);
+  for (const r of verif) r.cherche = sansAccent(`${r.nom} ${r.ref} ${r.officiel}`);
+  return { lignes, verif };
+}
+
+/* ------------------------------------------------------------------ affichage */
+const SIGNES = { ok: ['#1e6b3a', 'M13,23 L20,30 L32,16'], info: ['#1d4a87', 'M22,21 L22,31 M22,13 L22,13.2'], lire: ['#8a6100', 'M22,13 L22,24 M22,31 L22,31.2'], erreur: ['#9b1c1c', 'M15,15 L29,29 M29,15 L15,29'] };
+function etat(genre, titre, detail) {
+  $('etat').className = 'etat ' + genre;
+  $('etat-rond').setAttribute('fill', SIGNES[genre][0]); $('etat-signe').setAttribute('d', SIGNES[genre][1]);
+  $('etat-titre').textContent = titre; $('etat-texte').textContent = detail; $('etat-texte').hidden = !detail;
+}
+
+function montrerEtat() {
+  if (!prix) return;
+  const lu = `Dernier Journal officiel lu : ${jourLong(prix.dernier_jo)}.`;
+  if (prix.essai) { etat('info', 'Version d\'essai', `Les prix affichés sont ceux publiés jusqu'au ${jourLong(prix.dernier_jo)}. Cette version ne se met pas à jour.`); return; }
+  const age = (Date.now() - new Date(prix.genere_le)) / 36e5;
+  if (age > 50) etat('lire', 'La mise à jour automatique a du retard', `${lu} Les prix publiés depuis ne sont pas encore affichés.`);
+  else if (prix.alertes.length) etat('lire', 'Prix à jour, avec un point à lire', `${prix.alertes.map(simplifier).join(' ')} ${lu}`);
+  else etat('ok', 'Les prix sont à jour', lu);
+}
+function simplifier(m) {
+  if (/dernier Journal officiel lu date de/.test(m)) return 'Le site qui publie le Journal officiel est peut-être en retard.';
+  if (/L'archive .* n'a pas été lue/.test(m)) return "Une partie du Journal officiel n'a pas pu être lue. Elle sera relue la nuit prochaine.";
+  return m;
+}
+
+function selection() {
+  const L = resultat.lignes;
+  let s = filtre === 'nouveaux' ? L.filter(r => r.nouveau) : filtre === 'bas' ? L.filter(r => r.sens === 'bas') : filtre === 'verifier' ? [...L.filter(r => r.sens === 'verifier'), ...resultat.verif] : L;
+  const mots = sansAccent($('recherche').value).split(/\s+/).filter(Boolean);
+  if (mots.length) s = s.filter(r => mots.every(m => r.cherche.includes(m)));
+  return s;
+}
+
+const TITRES = { tout: ['Tous les prix qui concernent vos produits', "Aucun prix publié ne concerne vos produits à partir de cette date."], nouveaux: ['Prix publiés ces 7 derniers jours', 'Aucun prix publié ces 7 derniers jours ne concerne vos produits.'], bas: ['Nouveaux prix plus bas que le prix payé', "Aucun nouveau prix n'est plus bas que votre prix payé."], verifier: ['Cas à vérifier vous-même', 'Rien à vérifier pour le moment.'] };
+
+function montrerListe() {
+  if (!resultat) return;
+  const s = selection(), boite = $('lignes');
+  $('liste-titre').textContent = TITRES[filtre][0];
+  boite.replaceChildren();
+  s.slice(0, limite).forEach((r, i) => boite.append(ligne(r, i)));
+  if (!s.length) boite.append(noeud('p', 'vide', $('recherche').value.trim() ? 'Aucun médicament ne correspond à votre recherche dans cette liste.' : filtre === 'bas' && !puht ? 'Ajoutez le fichier des prix payés pour voir cette liste.' : TITRES[filtre][1]));
+  $('suite').hidden = s.length <= limite;
+  $('compte').textContent = !s.length ? '' : s.length === 1 ? '1 ligne' : `${s.length} lignes`;
+}
+
+function ligne(r, i) {
+  const cas = !r.sens, d = noeud('div', 'ligne' + (i === ouverte ? ' ouverte' : '')), b = noeud('button', 'rang');
+  b.type = 'button'; b.setAttribute('aria-expanded', i === ouverte);
+  const c1 = noeud('span', 'c1'), nom = noeud('span', 'nom', cas ? r.nom : r.p.nom); c1.append(nom);
+  if (r.nouveau) c1.append(noeud('span', 'neuf', 'Nouveau'));
+  c1.append(noeud('span', 'petit', cas ? (r.p ? [r.ref && `Référence ${r.ref}`, r.officiel && `Au Journal officiel : ${r.officiel}`].filter(Boolean).join(' · ') : 'Texte à lire en entier') : [r.p.ref && `Référence ${r.p.ref}`, r.p.four].filter(Boolean).join(' · ')));
+  const cellule = (t, v, classe) => { const e = noeud('span', classe || '', v); if (v) e.dataset.t = t; return e; };
+  const c4 = cellule('Nouveau prix pour une unité', cas ? '' : r.l.unite === undefined ? 'inconnu' : euros(r.l.unite), 'prix');
+  if (!cas && r.l.boite) c4.append(noeud('span', 'petit', `boîte de ${r.l.boite} : ${euros(r.l.pfht)}`));
+  else if (!cas && r.l.unite === undefined && r.l.pfht !== undefined) c4.append(noeud('span', 'petit', `la boîte : ${euros(r.l.pfht)}`));
+  const c5 = noeud('span', 'c5'); c5.append(noeud('span', 'phrase ' + (cas ? 'verifier' : r.sens), cas ? r.pourquoi : r.phrase));
+  b.append(c1, cellule('À partir du', cas ? '' : dateFr(r.l.date)), cellule('Prix payé pour une unité', cas ? '' : r.puht === null ? 'inconnu' : euros(r.puht)), c4, c5);
+  b.addEventListener('click', () => { ouverte = ouverte === i ? -1 : i; montrerListe(); const x = $('lignes').children[i]; if (x) x.firstElementChild.focus({ preventScroll: true }); });
+  d.append(b);
+  if (i === ouverte) {
+    const p = noeud('div', 'plus');
+    const t = cas ? (r.jo ? `Publié au Journal officiel du ${dateFr(r.jo)}.` : '') : r.explication;
+    if (t) p.append(noeud('p', '', t));
+    const a = noeud('a', 'bouton', 'Lire le texte officiel sur Légifrance'); a.href = lien(cas ? r.id : r.l.id); a.target = '_blank'; a.rel = 'noopener noreferrer'; a.style.cssText = 'display:inline-block;text-decoration:none;color:inherit';
+    p.append(a); d.append(p);
+  }
+  return d;
+}
+
+function montrerTout() {
+  if (!prix) return;
+  montrerEtat();
+  resultat = produits ? rapprocher() : null;
+  $('resultats').hidden = !resultat; $('depart').hidden = !!resultat;
+  if (resultat) {
+    const n = { tout: resultat.lignes.length, nouveaux: resultat.lignes.filter(r => r.nouveau).length, bas: resultat.lignes.filter(r => r.sens === 'bas').length };
+    n.verifier = resultat.lignes.filter(r => r.sens === 'verifier').length + resultat.verif.length;
+    for (const t of document.querySelectorAll('.tuile')) { t.firstElementChild.textContent = n[t.dataset.filtre]; t.setAttribute('aria-pressed', t.dataset.filtre === filtre); }
+    document.title = (n.nouveaux ? `(${n.nouveaux}) ` : '') + 'Veille des prix du Journal officiel';
+    montrerListe();
+  }
+  const ancien = produits && !exemple && (Date.now() - produits.date) / 864e5 > 31;
+  const b = !resultat ? null : exemple ? ['Ceci est un exemple, avec des produits et des prix payés inventés.', 'Choisir ma liste de produits'] : !puht ? ['Ajoutez le fichier des prix payés pour savoir si les nouveaux prix sont plus hauts ou plus bas que les vôtres.', 'Ajouter les prix payés'] : ancien ? [`Votre liste de produits date du ${dateFr(isoLocal(new Date(produits.date)))}. Pensez à en choisir une plus récente.`, 'Choisir une liste plus récente'] : null;
+  $('bandeau').hidden = !b;
+  if (b) { $('bandeau-texte').textContent = b[0]; $('bandeau-bouton').textContent = b[1]; }
+  const decrire = (f, rien) => !f || exemple ? rien : `Fichier utilisé : ${f.nom}, du ${dateFr(isoLocal(new Date(f.date)))}`;
+  message('nom-produits', decrire(produits, exemple ? 'Exemple affiché : produits inventés.' : 'Aucun fichier choisi.') + (produits && !exemple ? ` (${produits.lignes.length.toLocaleString('fr-FR')} produits).` : ''));
+  message('nom-puht', decrire(puht, exemple ? 'Exemple affiché : prix inventés.' : 'Aucun fichier choisi : les nouveaux prix sont affichés sans comparaison.') + (puht && !exemple ? ` (${Object.keys(puht.prix).length.toLocaleString('fr-FR')} prix).` : ''));
+}
+function message(id, t, rate) { $(id).textContent = t; $(id).classList.toggle('rate', !!rate); }
+
+function page(nom) {
+  for (const p of ['accueil', 'fichiers', 'aide']) { $('page-' + p).hidden = p !== nom; if (p === nom) $('onglet-' + p).setAttribute('aria-current', 'page'); else $('onglet-' + p).removeAttribute('aria-current'); }
+  scrollTo(0, 0);
+}
+
+/* ------------------------------------------------------------------ mémoire du navigateur */
+const base = () => new Promise((ok, non) => { const r = indexedDB.open('veille-des-prix', 1); r.onupgradeneeded = () => r.result.createObjectStore('fichiers'); r.onsuccess = () => ok(r.result); r.onerror = () => non(r.error); });
+async function memoire(mode, action) {
+  try { const b = await base(); return await new Promise((ok, non) => { const t = b.transaction('fichiers', mode), r = action(t.objectStore('fichiers')); t.oncomplete = () => { b.close(); ok(r && r.result); }; t.onerror = () => non(t.error); }); }
+  catch { return undefined; }
+}
+const reglage = { lire: k => { try { return localStorage.getItem(k); } catch { return null; } }, ecrire: (k, v) => { try { localStorage.setItem(k, v); } catch { /* navigation privée */ } } };
+async function garder() {
+  if ($('garder').checked && !exemple) { await memoire('readwrite', s => { s.put(produits, 'produits'); return s.put(puht, 'puht'); }); }
+  else await memoire('readwrite', s => s.clear());
+}
+
+/* ------------------------------------------------------------------ actions */
+let attendu = 'produits';
+function choisir(quoi) { attendu = quoi; $('fichier').value = ''; $('fichier').click(); }
+
+async function recevoir(quoi, fichier) {
+  const id = 'nom-' + quoi;
+  message(id, 'Lecture du fichier en cours.');
+  try {
+    if (quoi === 'produits') { const p = await lireProduits(fichier); if (exemple) puht = null; produits = p; }
+    else { const p = await lirePuht(fichier); if (exemple) produits = null; puht = p; }
+    exemple = false; ouverte = -1;
+    await garder();
+    montrerTout();
+    if (produits && (quoi === 'puht' || puht)) page('accueil');
+    else if (produits) { $('nom-puht').scrollIntoView({ block: 'center' }); }
+  } catch (e) {
+    if (!(e instanceof Refus)) console.error(e);
+    page('fichiers');
+    message(id, e instanceof Refus ? e.message : `Le fichier « ${fichier.name} » n'a pas pu être lu. Vérifiez qu'il s'ouvre bien dans Excel.`, true);
+  }
+}
+
+async function charger() {
+  const interne = $('donnees');
+  if (interne) { prix = JSON.parse(interne.textContent); return; }
+  const r = await fetch('prix.json', { cache: 'no-cache' });
+  if (!r.ok) throw new Error('prix.json : ' + r.status);
+  prix = await r.json();
+}
+
+for (const p of ['accueil', 'fichiers', 'aide']) $('onglet-' + p).addEventListener('click', () => page(p));
+$('choisir-produits').addEventListener('click', () => choisir('produits'));
+$('depart-choisir').addEventListener('click', () => { page('fichiers'); choisir('produits'); });
+$('choisir-puht').addEventListener('click', () => choisir('puht'));
+$('bandeau-bouton').addEventListener('click', () => { const q = !exemple && !puht ? 'puht' : 'produits'; page('fichiers'); choisir(q); });
+$('fichier').addEventListener('change', e => { const f = e.target.files[0]; if (f) recevoir(attendu, f); });
+for (const quoi of ['produits', 'puht']) {
+  const c = $('carte-' + quoi);
+  c.addEventListener('dragover', e => { e.preventDefault(); c.classList.add('survol'); });
+  c.addEventListener('dragleave', () => c.classList.remove('survol'));
+  c.addEventListener('drop', e => { e.preventDefault(); c.classList.remove('survol'); const f = e.dataTransfer.files[0]; if (f) recevoir(quoi, f); });
+}
+addEventListener('dragover', e => e.preventDefault()); addEventListener('drop', e => e.preventDefault());
+for (const t of document.querySelectorAll('.tuile')) t.addEventListener('click', () => { filtre = t.dataset.filtre; ouverte = -1; limite = 200; for (const x of document.querySelectorAll('.tuile')) x.setAttribute('aria-pressed', x === t); montrerListe(); });
+$('recherche').addEventListener('input', () => { ouverte = -1; montrerListe(); });
+$('suite').addEventListener('click', () => { limite += 500; montrerListe(); });
+$('depuis').addEventListener('change', () => { if ($('depuis').value) { reglage.ecrire('depuis', $('depuis').value); montrerTout(); } });
+$('garder').addEventListener('change', async () => { reglage.ecrire('garder', $('garder').checked ? 'oui' : 'non'); await garder(); });
+$('oublier').addEventListener('click', async () => { await memoire('readwrite', s => s.clear()); produits = puht = null; exemple = false; montrerTout(); message('oublier-message', 'Vos fichiers sont effacés de ce navigateur.'); });
+$('depart-exemple').addEventListener('click', () => { exemple = true; produits = { nom: '', date: Date.now(), lignes: EXEMPLE.produits.map(p => ({ pdt: p[0], ref: p[1], nom: p[2], four: p[3], ucd: p[4], cip: p[5], t2a: p[6] })) }; puht = { nom: '', date: Date.now(), lien: 'pdt', prix: EXEMPLE.puht }; montrerTout(); });
+$('excel').addEventListener('click', () => telecharger());
+
+async function rafraichir() {
+  if ($('donnees')) return;
+  const avant = prix && prix.genere_le;
+  try { await charger(); if (prix.genere_le !== avant) montrerTout(); else montrerEtat(); } catch { /* nouvel essai plus tard */ }
+}
+
+
+/* ------------------------------------------------------------------ création du tableau Excel */
+const CRC = new Uint32Array(256).map((_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n; });
+function crc32(o) { let c = ~0; for (const x of o) c = CRC[(c ^ x) & 255] ^ (c >>> 8); return ~c >>> 0; }
+
+function zip(fichiers) {
+  const enc = new TextEncoder(), morceaux = [], centre = []; let debut = 0;
+  const entete = (sig, n, lNom, crc, taille, reste) => { const t = new DataView(new ArrayBuffer(n)); t.setUint32(0, sig, true); reste(t); return new Uint8Array(t.buffer); };
+  for (const [nom, contenu] of fichiers) {
+    const n = enc.encode(nom), d = enc.encode(contenu), c = crc32(d);
+    const l = entete(0x04034b50, 30, 0, 0, 0, t => { t.setUint16(4, 20, true); t.setUint16(6, 0x800, true); t.setUint16(12, 33, true); t.setUint32(14, c, true); t.setUint32(18, d.length, true); t.setUint32(22, d.length, true); t.setUint16(26, n.length, true); });
+    const f = entete(0x02014b50, 46, 0, 0, 0, t => { t.setUint16(4, 20, true); t.setUint16(6, 20, true); t.setUint16(8, 0x800, true); t.setUint16(14, 33, true); t.setUint32(16, c, true); t.setUint32(20, d.length, true); t.setUint32(24, d.length, true); t.setUint16(28, n.length, true); t.setUint32(42, debut, true); });
+    morceaux.push(l, n, d); centre.push(f, n); debut += l.length + n.length + d.length;
+  }
+  const taille = centre.reduce((s, x) => s + x.length, 0);
+  const fin = entete(0x06054b50, 22, 0, 0, 0, t => { t.setUint16(8, fichiers.length, true); t.setUint16(10, fichiers.length, true); t.setUint32(12, taille, true); t.setUint32(16, debut, true); });
+  return new Blob([...morceaux, ...centre, fin], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+}
+
+const xml = s => String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const lettre = n => { let s = ''; for (; n > 0; n = Math.floor((n - 1) / 26)) s = String.fromCharCode(65 + (n - 1) % 26) + s; return s; };
+const jourExcel = iso => iso ? Math.round((Date.parse(iso + 'T00:00:00Z') - Date.UTC(1899, 11, 30)) / 864e5) : null;
+
+/* styles : 1 titre, 2 texte, 3 prix, 4 date, 5 pourcentage, 6 lien, 7 pourcentage sur fond orange */
+function feuille(titres, largeurs, styles, lignes, liens) {
+  let s = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0"><pane xSplit="1" ySplit="1" topLeftCell="B2" activePane="bottomRight" state="frozen"/></sheetView></sheetViews><cols>';
+  largeurs.forEach((l, i) => { s += `<col min="${i + 1}" max="${i + 1}" width="${l}" customWidth="1"/>`; });
+  s += '</cols><sheetData><row r="1" ht="48" customHeight="1">' + titres.map((t, i) => `<c r="${lettre(i + 1)}1" s="1" t="inlineStr"><is><t>${xml(t)}</t></is></c>`).join('') + '</row>';
+  lignes.forEach((l, k) => {
+    const n = k + 2, h = Math.max(...l.map((v, i) => typeof v === 'string' ? Math.ceil(v.length / (largeurs[i] * .92)) : 1));
+    s += `<row r="${n}" ht="${Math.min(400, 13 * h + 6)}" customHeight="1">` + l.map((v, i) => {
+      const r = lettre(i + 1) + n, st = styles[i] === 5 && v !== null && v < -0.0005 ? 7 : styles[i];
+      return v === null || v === undefined || v === '' ? `<c r="${r}" s="${st}"/>` : typeof v === 'number' ? `<c r="${r}" s="${st}"><v>${v}</v></c>` : `<c r="${r}" s="${st}" t="inlineStr"><is><t xml:space="preserve">${xml(v)}</t></is></c>`;
+    }).join('') + '</row>';
+  });
+  s += `</sheetData><autoFilter ref="A1:${lettre(titres.length)}${lignes.length + 1}"/>`;
+  if (liens.length) s += '<hyperlinks>' + liens.map((_, k) => `<hyperlink ref="${lettre(titres.length)}${k + 2}" r:id="rId${k + 1}"/>`).join('') + '</hyperlinks>';
+  s += '<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>';
+  return [s, '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + liens.map((l, k) => `<Relationship Id="rId${k + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="${xml(l)}" TargetMode="External"/>`).join('') + '</Relationships>'];
+}
+
+function classeurExcel() {
+  const A = resultat.lignes, B = resultat.verif;
+  const [f1, r1] = feuille(['Médicament', 'Référence', 'Fournisseur', 'Nouveau prix à partir du', 'Prix payé pour une unité (PUHT, en €)', 'Nouveau prix officiel pour une unité (en €)', 'Différence', 'Ce que cela veut dire', 'Type de prix', 'Nom au Journal officiel', 'Code reconnu', 'Publié au Journal officiel du', 'Explications', 'Texte officiel'], [44, 12, 26, 13, 16, 18, 12, 46, 24, 50, 16, 13, 70, 22], [2, 2, 2, 4, 3, 3, 5, 2, 2, 2, 2, 4, 2, 6],
+    A.map(r => [r.p.nom, r.p.ref, r.p.four, jourExcel(r.l.date), r.puht, r.l.unite ?? null, r.ecart, r.phrase, r.l.genre, r.l.nom, `${r.l.type} ${r.l.code}`, jourExcel(r.l.jo), r.explication, 'Lire le texte officiel']), A.map(r => lien(r.l.id)));
+  const [f2, r2] = feuille(['Produit ou texte', 'Référence', 'Nom au Journal officiel', 'Pourquoi vérifier', 'Date du Journal officiel', 'Texte officiel'], [50, 12, 50, 90, 13, 22], [2, 2, 2, 2, 4, 6], B.map(r => [r.nom, r.ref, r.officiel, r.pourquoi, jourExcel(r.jo), 'Lire le texte officiel']), B.map(r => lien(r.id)));
+  const ns = 'http://schemas.openxmlformats.org', t = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', bord = '<color rgb="FFBFBFBF"/>', haut = '<alignment vertical="top" wrapText="1"/>';
+  const xf = (n, p, f, b, a) => `<xf numFmtId="${n}" fontId="${p}" fillId="${f}" borderId="${b}" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">${a}</xf>`;
+  return zip([
+    ['[Content_Types].xml', `${t}<Types xmlns="${ns}/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>`],
+    ['_rels/.rels', `${t}<Relationships xmlns="${ns}/package/2006/relationships"><Relationship Id="rId1" Type="${ns}/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+    ['xl/workbook.xml', `${t}<workbook xmlns="${ns}/spreadsheetml/2006/main" xmlns:r="${ns}/officeDocument/2006/relationships"><bookViews><workbookView xWindow="0" yWindow="0" windowWidth="28800" windowHeight="15000"/></bookViews><sheets><sheet name="Prix" sheetId="1" r:id="rId1"/><sheet name="À vérifier" sheetId="2" r:id="rId2"/></sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">Prix!$A$1:$N$${A.length + 1}</definedName><definedName name="_xlnm._FilterDatabase" localSheetId="1" hidden="1">'À vérifier'!$A$1:$F$${B.length + 1}</definedName></definedNames></workbook>`],
+    ['xl/_rels/workbook.xml.rels', `${t}<Relationships xmlns="${ns}/package/2006/relationships"><Relationship Id="rId1" Type="${ns}/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${ns}/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="${ns}/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+    ['xl/styles.xml', `${t}<styleSheet xmlns="${ns}/spreadsheetml/2006/main"><numFmts count="3"><numFmt numFmtId="164" formatCode="dd/mm/yyyy"/><numFmt numFmtId="166" formatCode="#,##0.0000"/><numFmt numFmtId="167" formatCode="+0.0%;-0.0%;0.0%"/></numFmts><fonts count="4"><font><sz val="10"/><name val="Arial"/></font><font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Arial"/></font><font><u/><sz val="10"/><color rgb="FF0563C1"/><name val="Arial"/></font><font><b/><sz val="10"/><color rgb="FF8A3400"/><name val="Arial"/></font></fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0B6E6E"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFDE6D6"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin">${bord}</left><right style="thin">${bord}</right><top style="thin">${bord}</top><bottom style="thin">${bord}</bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="8"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>${xf(0, 1, 2, 1, '<alignment horizontal="center" vertical="center" wrapText="1"/>')}${xf(49, 0, 0, 1, haut)}${xf(166, 0, 0, 1, haut)}${xf(164, 0, 0, 1, haut)}${xf(167, 0, 0, 1, haut)}${xf(0, 2, 0, 1, haut)}${xf(167, 3, 3, 1, haut)}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
+    ['xl/worksheets/sheet1.xml', f1], ['xl/worksheets/_rels/sheet1.xml.rels', r1], ['xl/worksheets/sheet2.xml', f2], ['xl/worksheets/_rels/sheet2.xml.rels', r2]]);
+}
+function telecharger() {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(classeurExcel()); a.download = `Prix_du_Journal_officiel_${isoLocal(new Date())}.xlsx`;
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4);
+}
+
+const EXEMPLE = {"produits":[["900044","F00044","NOYADA 25 MG/5 ML (CAPTOPRIL)","ETHYPHARM","","3400930100554","0"],["900050","F00050","ENTRESTO 24 MG/26 MG (SACUBITRIL","NOVARTIS PHARMA SAS","","3400930037904","0"],["900040","F00040","ENBREL 10 MG (ÉTANERCEPT)","TEVA SANTE","","3400921676327","0"],["900052","F00052","GANFORT 0,3 MG/ML + 5 MG/ML (BIMATOPROST","ABBVIE","","3400927561627","0"],["900022","F00022","POMALIDOMIDE GDK 1MG GELU","MEDIPHA SANTE","3400890047104","","1"],["900067","F00067","PRODUIT FICTIF A DEUX CODES 10 MG (LENVIMA)","EISAI SAS","3400894088660","3400930018958","0"],["900024","F00024","SUVREZA 20 MG/10 MG (ROSUVASTATINE","DIFARMED SLU","","3400949005628","0"],["900006","F00006","POMALIDOMIDE GDK 4MG GELU","MEDIPHA SANTE","3400890047135","","1"],["900011","F00011","POMALIDOMIDE KRK 2MG GELU","KRKA FRANCE","3400890047043","","1"],["900042","F00042","UMULINE PROFIL 30.100 UI/1 ML (INSULINE HUMAINE BIOGÉNÉTIQUE ZINC CRIS","LILLY FRANCE SAS","","3400933523084","0"],["900056","F00056","RETACRIT 4000 UI/0,4 ML (ÉPOÉTINE ZÊTA)","PFIZER","","3400938628777","0"],["900036","F00036","RETACRIT 1000 UI/0,3 ML (ÉPOÉTINE ZÊTA)","PFIZER","","3400930012093","0"],["900064","F00064","EZETIMIBE ARROW 10 MG","ARROW GENERIQUES","","3400930139578","0"],["900066","F00066","LACOSAMIDE BIOGARAN 100 MG","BIOGARAN","","3400930126219","0"],["900023","F00023","RETACRIT 3000 UI/0,9 ML (ÉPOÉTINE ZÊTA)","PFIZER","","3400930012116","0"],["900009","F00009","POMALIDOMIDE ACC 3MG GELU","ACCORD HEALTHCARE FRANCE SAS","3400890042109","","0"],["900068","F00068","PRODUIT FICTIF DARZALEX (ESSAI CLINIQUE)","JANSSEN-CILAG","3400890006576","","0"],["900061","F00061","KINERET 100 MG/0,67 ML (ANAKINRA)","SWEDISH ORPHAN BIOVITRUM","","3400927732263","0"],["900025","F00025","EPREX 10 000 UI/ML (ÉPOÉTINE ALFA)","JANSSEN-CILAG","","3400935497260","0"],["900038","F00038","KINERET 100 MG/0,67 ML (ANAKINRA)","SWEDISH ORPHAN BIOVITRUM","","3400927731952","0"],["900069","F00069","PRODUIT FICTIF DOUBLON DARZALEX","JANSSEN-CILAG","3400890006576","","1"],["900012","F00012","PHEBURANE 350MG/ML BUV100ML+FL","LUCANE PHARMA","3400890038454","","0"],["900002","F00002","POMALIDOMIDE EG 2MG GELU","EG LABO LABORATOIRES EUROGENERICS","3400890045421","","1"],["900003","F00003","VYVGART 1000MG INJ FL5,6ML","ARGENX FRANCE","3400890037624","","1"],["900031","F00031","BINOCRIT 8 000 UI/0,8 ML (ÉPOÉTINE ALFA)","SANDOZ","","3400938216318","0"],["900027","F00027","SCEMBLIX 40 MG (ASCIMINIB)","NOVARTIS PHARMA SAS","","3400930258125","0"],["900007","F00007","TALMANCO 20MG CPR","SUBSTIPHARM","3400894254805","","0"],["900015","F00015","POMALIDOMIDE SGN 3MG GELU","STRAGEN FRANCE","3400890046633","","1"],["900058","F00058","STIVARGA 40 MG (RÉGORAFÉNIB)","BAYER HEALTHCARE","","3400927520006","0"],["900045","F00045","RETACRIT 8000 UI/0,8 ML (ÉPOÉTINE ZÊTA)","PFIZER","","3400930012154","0"],["900014","F00014","POMALIDOMIDE ACC 4MG GELU","ACCORD HEALTHCARE FRANCE SAS","3400890042116","","1"],["900005","F00005","POMALIDOMIDE EG 3MG GELU","EG LABO LABORATOIRES EUROGENERICS","3400890045438","","0"],["900019","F00019","POMALIDOMIDE EG 4MG GELU","EG LABO LABORATOIRES EUROGENERICS","3400890045445","","1"],["900071","F00071","TERIFLUNOMIDE 14 MG CPR (FICTIF)","ZENTIVA","3400899900028","","0"],["900029","F00029","NOVOMIX 30 FLEXPEN 100 U/ML (INSULINE ASPARTE)","NOVO NORDISK PHARMACEUTIQUE SAS","","3400935676641","0"],["900004","F00004","POMALIDOMIDE LPN 1MG GELU","MEDISOL","3400890054966","","1"],["900037","F00037","STEQEYMA 90 MG (USTÉKINUMAB)","ABACUS MEDICINE","","3400949501977","0"],["900010","F00010","PHEBURANE 483 MG/G","LUCANE PHARMA","3400893876091","","0"],["900041","F00041","OTULFI 90 MG (USTEKINUMAB)","FRESENIUS KABI FRANCE","","3400930335352","0"],["900065","F00065","EZETIMIBE ALTER 10 MG","ALTER","","3400930073964","0"],["900018","F00018","DARZALEX 20MG/ML PERF FL20ML","JANSSEN-CILAG","3400894178712","","1"],["900026","F00026","LANTUS 100 UNITÉS/ML (INSULINE GLARGINE)","SANOFI WINTHROP INDUSTRIE","","3400935463203","0"],["900043","F00043","YESINTEK (USTEKINUMAB) 45 MG","BIOCON BIOLOGICS FRANCE","","3400930313480","0"],["900055","F00055","BINOCRIT 40 000 UI/1 ML (ÉPOÉTINE ALFA)","BB FARMA","","3400949501311","0"],["900049","F00049","WEZENLA 90 MG (USTEKINUMAB)","AMGEN SAS","","3400930310670","0"],["900001","F00001","VYVGART (EFGARTIGIMOD ALFA) 1000 MG","ARGENX FRANCE","3400890047814","","0"],["900062","F00062","TERIFLUNOMIDE ACCORD 14 MG","ACCORD HEALTHCARE FRANCE SAS","","3400930280362","0"],["900016","F00016","ERBITUX 5 MG/ML","MERCK SERONO","3400893011119","","1"],["900034","F00034","BENEPALI 50 MG (ÉTANERCEPT)","BIOGEN FRANCE SAS","","3400930044599","0"],["900053","F00053","USRENTY 45 MG (USTEKINUMAB)","BIOGARAN","","3400930326510","0"],["900047","F00047","NOVOMIX 70 FLEXPEN 100 U/ML (INSULINE ASPARTE)","NOVO NORDISK PHARMACEUTIQUE SAS","","3400937165327","0"],["900060","F00060","NOYADA 5 MG/5 ML (CAPTOPRIL)","ETHYPHARM","","3400930100547","0"],["900030","F00030","UMULINE RAPIDE 100 UI/1 ML (300 UI/3 ML) (INSULINE HUMAINE BIOGÉNÉTIQU","LILLY FRANCE SAS","","3400934038563","0"],["900033","F00033","UMULINE PROTAMINE ISOPHANE 100 UI/1 ML (INSULINE HUMAINE BIOGÉNÉTIQUE ","LILLY FRANCE SAS","","3400933523435","0"],["900017","F00017","ZALTRAP 25 MG/ML","SANOFI","3400893950005","","0"],["900046","F00046","ZYKADIA 150 MG (CÉRITINIB)","NOVARTIS PHARMA SAS","","3400930306352","0"],["900039","F00039","UMULINE NPH KWIKPEN 100 UI/ML (INSULINE HUMAINE BIOGÉNÉTIQUE ISOPHANE)","LILLY FRANCE SAS","","3400934878824","0"],["900032","F00032","STELARA 45 MG (USTEKINUMAB)","JANSSEN-CILAG","","3400937484893","0"],["900008","F00008","POMALIDOMIDE LPN 2MG GELU","MEDISOL","3400890054973","","1"],["900035","F00035","COTELLIC 20 MG (COBIMETINIB)","ROCHE","","3400930037553","0"],["900059","F00059","STELARA 90 MG (USTEKINUMAB)","JANSSEN-CILAG","","3400930275122","0"],["900013","F00013","ZALTRAP 25 MG/ML","SANOFI","3400893949924","","0"],["900021","F00021","EVRYSDI 0,75MG/ML BUV FL +N","ROCHE","3400890013543","","0"],["900028","F00028","SPIOLTO RESPIMAT 2,5 MICROGRAMMES/2,5 MICROGRAMMES/DOSE (TIOTROPIUM","BOEHRINGER INGELHEIM FRANCE","","3400930168974","0"],["900048","F00048","SUVREZA 10 MG/10 MG (ROSUVASTATINE","DIFARMED SLU","","3400949005604","0"],["900070","F00070","LACOSAMIDE 100 MG CPR (FICTIF)","ARROW GENERIQUES","","3400999000017","0"],["900054","F00054","MEDIKINET 30 MG (CHLORHYDRATE DE MÉTHYLPHÉNIDATE)","BIOCODEX","","3400949481736","0"],["900020","F00020","ALECENSA 150MG GELU","ROCHE","3400894264859","","1"],["900063","F00063","RIVAROXABAN ACCORD 10 MG","ACCORD HEALTHCARE FRANCE SAS","","3400930278345","0"],["900051","F00051","SPIOLTO RESPIMAT 2,5 MICROGRAMMES/2,5 MICROGRAMMES/DOSE (TIOTROPIUM","BOEHRINGER INGELHEIM FRANCE","","3400930168998","0"],["900057","F00057","ILUMETRI 100 MG (TILDRAKIZUMAB)","ALMIRALL SAS","","3400930172056","0"]],"puht":{"900045":[27.5783],"900065":[0.333],"900035":[71.001,70.001],"900040":[22.8625],"900005":[45.63,46.63],"900066":[2.3641,1.3641],"900002":[46.63,45.63],"900058":[27.2545],"900022":[45.63,46.63],"900070":[36.1688],"900016":[915.7888],"900042":[9.88],"900034":[95.27],"900056":[17.2375],"900047":[5.74,6.74],"900043":[3876.16],"900033":[1.235],"900036":[3.4467],"900060":[120],"900069":[4149.6],"900025":[16.5467],"900044":[24],"900017":[371.7278],"900001":[11816.0676],"900051":[27.81,28.81],"900068":[414.96],"900041":[1211.3],"900015":[35.704],"900057":[7684.44],"900039":[6.08],"900026":[7.716,6.716],"900062":[5.8897],"900023":[248.2],"900049":[96.904],"900059":[4896.2],"900050":[1.9183],"900067":[3057.52],"900032":[1224.05],"900010":[329.44],"900061":[23.2043],"900054":[0.8321],"900071":[37.3523],"900021":[681.163],"900037":[939.0018],"900011":[45.5226],"900046":[28.4896],"900003":[46337.52],"900007":[2.4347],"900006":[4.463],"900020":[15.384],"900048":[0.2964],"900028":[28.7878],"900038":[28.4375],"900019":[178.52],"900004":[4.463],"900027":[7.1266]}};
+(async () => {
+  try { await charger(); }
+  catch (e) { console.error(e); etat('erreur', "Les prix n'ont pas pu être chargés", "Vérifiez la connexion à internet, puis rechargez la page."); return; }
+  $('depuis').value = reglage.lire('depuis') || prix.prix_depuis;
+  $('garder').checked = reglage.lire('garder') !== 'non';
+  if ($('garder').checked) { produits = await memoire('readonly', s => s.get('produits')) || null; puht = await memoire('readonly', s => s.get('puht')) || null; }
+  montrerTout();
+  // La page peut rester ouverte : elle relit les prix toutes les heures.
+  setInterval(rafraichir, 36e5);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) rafraichir(); });
+})();
+</script>
+</body>
+</html>
