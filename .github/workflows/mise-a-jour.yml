@@ -1,0 +1,61 @@
+# Lit le Journal officiel chaque nuit et met la page à jour.
+name: Mise à jour des prix
+
+on:
+  schedule:
+    # Heures universelles. À Paris, il faut ajouter une heure en hiver et deux en été.
+    # Le Journal officiel est mis en ligne en général entre minuit et 5 heures : plusieurs passages couvrent les retards.
+    - cron: '17 2 * * *'
+    - cron: '47 3 * * *'
+    - cron: '13 5 * * *'
+    - cron: '37 10 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['page/**', 'moteur/VeillePrixJO.ps1', 'moteur/reglages.txt', '.github/workflows/mise-a-jour.yml']
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: mise-a-jour
+  cancel-in-progress: false
+
+jobs:
+  prix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    environment:
+      name: github-pages
+      url: ${{ steps.publier.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Lire le Journal officiel
+        shell: pwsh
+        env:
+          TZ: Europe/Paris
+        run: |
+          New-Item -ItemType Directory -Force publication | Out-Null
+          pwsh -NoProfile -File moteur/VeillePrixJO.ps1 -Publication (Join-Path $PWD 'publication')
+          # Le code 2 signale un point à lire, affiché dans la page. Seul le code 1 est un échec.
+          if ($LASTEXITCODE -eq 1) { exit 1 }
+          Copy-Item page/* publication/ -Recurse -Force
+          exit 0
+
+      - name: Garder en mémoire les textes déjà lus
+        run: |
+          git config user.name "Mise à jour automatique"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add moteur/donnees
+          git diff --cached --quiet || (git commit -m "Journal officiel lu le $(TZ=Europe/Paris date +%d/%m/%Y)" && git pull --rebase && git push)
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: publication
+      - name: Publier la page
+        id: publier
+        uses: actions/deploy-pages@v4
