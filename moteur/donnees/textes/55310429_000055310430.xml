@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ARTICLE>
+<META>
+<META_COMMUN>
+<ID>JORFARTI000055310430</ID>
+<ANCIEN_ID/>
+<ORIGINE>JORF</ORIGINE>
+<URL>article/JORF/ARTI/00/00/55/31/04/JORFARTI000055310430.xml</URL>
+<NATURE>Article</NATURE>
+</META_COMMUN>
+<META_SPEC>
+<META_ARTICLE>
+<NUM/>
+
+
+
+<MCS_ART/>
+
+<DATE_DEBUT>2999-01-01</DATE_DEBUT>
+<DATE_FIN>2999-01-01</DATE_FIN>
+
+
+<TYPE>AUTONOME</TYPE>
+
+
+</META_ARTICLE>
+</META_SPEC>
+</META>
+<CONTEXTE>
+<TEXTE cid="JORFTEXT000055310429" date_publi="2026-12-22" date_signature="2999-01-01" nature="AVIS" nor="SFHS2634614V" num="" num_parution_jo="0298">
+<TITRE_TXT c_titre_court="Avis divers" debut="2999-01-01" fin="2999-01-01" id_txt="JORFTEXT000055310429">Avis relatif aux prix de spécialités pharmaceutiques publiés en application des articles L. 162-16-5 et L. 162-16-6 du code de la sécurité sociale</TITRE_TXT>
+</TEXTE>
+</CONTEXTE>
+<VERSIONS>
+<VERSION etat="">
+<LIEN_ART debut="2999-01-01" etat="" fin="2999-01-01" id="JORFARTI000055310430" num="" origine="JORF"/>
+</VERSION>
+</VERSIONS>
+<SM>
+<CONTENU/>
+</SM>
+<BLOC_TEXTUEL>
+<CONTENU>
+<p>
+<br/>En application des conventions entre le Comité économique des produits de santé et les sociétés ABBVIE, STRAZENECA, GILEAD SCIENCES et en application du premier alinéa de l'article L. 162-16-5 du code de la sécurité sociale, le prix de cession hors taxes aux établissements de santé pour les spécialités ci-après est :</p>
+<div>
+<div align="center">
+
+<table border="1">
+<tr>
+<th>
+<br/>Code UCD</th>
+<th>
+<br/>Libellé</th>
+<th>
+<br/>Laboratoire exploitant</th>
+<th>
+<br/>Prix de vente HT<br/>par UCD<br/>aux établissements de santé (en €)</th>
+</tr>
+<tr>
+<td align="center" valign="middle">
+<br/>34008 941 807 2 2</td>
+<td align="justify" valign="middle">
+<br/>ODEFSEY 200/25/25MG CPR</td>
+<td align="center" valign="middle">
+<br/>GILEAD SCIENCES</td>
+<td align="center" valign="middle">
+<br/>10,134</td>
+</tr>
+<tr>
+<td align="center" valign="middle">
+<br/>34008 926 800 0 2</td>
+<td align="justify" valign="middle">
+<br/>DUODOPA, gel intestinal</td>
+<td align="center" valign="middle">
+<br/>ABBVIE</td>
+<td align="center" valign="middle">
+<br/>59,404</td>
+</tr>
+<tr>
+<td align="center" valign="middle">
+<br/>34008 942 096 2 1</td>
+<td align="justify" valign="middle">
+<br/>SYNAGIS 100 mg/ml, solution injectable, flacon de 0,5 ml</td>
+<td align="center" valign="middle">
+<br/>ASTRAZENECA</td>
+<td align="center" valign="middle">
+<br/>251,895</td>
+</tr>
+<tr>
+<td align="center" valign="middle">
+<br/>34008 942 097 9 9</td>
+<td align="justify" valign="middle">
+<br/>SYNAGIS 100 mg/ml, solution injectable, flacon de 1 ml</td>
+<td align="center" valign="middle">
+<br/>ASTRAZENECA</td>
+<td align="center" valign="middle">
+<br/>418,285</td>
+</tr>
+</table>
+
+</div>
+</div>
+<p>
+<br/>En application des conventions entre le comité économique des produits de santé et les sociétés AMGEN S.A.S, BRISTOL-MYERS SQUIBB, PIERRE FABRE et du I de l'article L. 162-16-6 du code de la sécurité sociale, le tarif de responsabilité et le prix limite de vente des spécialités ci-après sont :</p>
+<div>
+<div align="center">
+
+<table border="1">
+<tr>
+<th>
+<br/>Code UCD</th>
+<th>
+<br/>Libellé</th>
+<th>
+<br/>Laboratoire exploitant</th>
+<th>
+<br/>Tarif de<br/>responsabilité<br/>HT par UCD (en €)</th>
+<th>
+<br/>Prix limite de<br/>vente HT par UCD<br/>aux établissements<br/>de santé<br/>(en €)</th>
+</tr>
+<tr>
+<td align="center" valign="middle">
+<br/>34008 944 493 9 3</td>
+<td align="center" valign="middle">
+<br/>BRAFTOVI 75MG GELU</td>
+<td align="center" valign="middle">
+<br/>PIERRE FABRE MEDICAMENT</td>
+<td align="center" valign="middle">
+<br/>29,355</td>
+<td align="center" valign="middle">
+<br/>29,355</td>
+</tr>
+<tr>
+<td align="center" valign="middle">
+<br/>34008 942 073 2 0</td>
+<td align="center" valign="middle">
+<br/>KYPROLIS 10MG PERF FL</td>
+<td align="center" valign="middle">
+<br/>AMGEN SAS</td>
+<td align="center" valign="middle">
+<br/>139,539</td>
+<td align="center" valign="middle">
+<br/>139,539</td>
+</tr>
+<tr>
+<td align="center" valign="middle">
+<br/>34008 942 074 9 8</td>
+<td align="center" valign="middle">
+<br/>KYPROLIS 30MG PERF FL</td>
+<td align="center" valign="middle">
+<br/>AMGEN SAS</td>
+<td align="center" valign="middle">
+<br/>418,626</td>
+<td align="center" valign="middle">
+<br/>418,626</td>
+</tr>
+<tr>
+<td align="center" valign="middle">
+<br/>34008 941 383 8 9</td>
+<td align="center" valign="middle">
+<br/>KYPROLIS 60MG PERF FL</td>
+<td align="center" valign="middle">
+<br/>AMGEN SAS</td>
+<td align="center" valign="middle">
+<br/>837,252</td>
+<td align="center" valign="middle">
+<br/>837,252</td>
+</tr>
+<tr>
+<td align="center" valign="middle">
+<br/>34008 940 945 2 4</td>
+<td align="center" valign="middle">
+<br/>OPDIVO 10MG/ML PERF FL10ML</td>
+<td align="center" valign="middle">
+<br/>BRISTOL-MYERS SQUIBB</td>
+<td align="center" valign="middle">
+<br/>989,400</td>
+<td align="center" valign="middle">
+<br/>989,400</td>
+</tr>
+<tr>
+<td align="center" valign="middle">
+<br/>34008 900 187 0 8</td>
+<td align="center" valign="middle">
+<br/>OPDIVO 10MG/ML PERF FL12ML</td>
+<td align="center" valign="middle">
+<br/>BRISTOL-MYERS SQUIBB</td>
+<td align="center" valign="middle">
+<br/>1 187,280</td>
+<td align="center" valign="middle">
+<br/>1 187,280</td>
+</tr>
+<tr>
+<td align="center" valign="middle">
+<br/>34008 943 897 9 8</td>
+<td align="center" valign="middle">
+<br/>OPDIVO 10MG/ML PERF FL24ML</td>
+<td align="center" valign="middle">
+<br/>BRISTOL-MYERS SQUIBB</td>
+<td align="center" valign="middle">
+<br/>2 374,560</td>
+<td align="center" valign="middle">
+<br/>2 374,560</td>
+</tr>
+<tr>
+<td align="center" valign="middle">
+<br/>34008 940 946 9 2</td>
+<td align="center" valign="middle">
+<br/>OPDIVO 10MG/ML PERF FL4ML</td>
+<td align="center" valign="middle">
+<br/>BRISTOL-MYERS SQUIBB</td>
+<td align="center" valign="middle">
+<br/>395,760</td>
+<td align="center" valign="middle">
+<br/>395,760</td>
+</tr>
+<tr>
+<td align="center" valign="middle">
+<br/>34008 900 502 4 1</td>
+<td align="center" valign="middle">
+<br/>OPDIVO 600MG INJ FL5ML</td>
+<td align="center" valign="middle">
+<br/>BRISTOL-MYERS SQUIBB</td>
+<td align="center" valign="middle">
+<br/>2 374,560</td>
+<td align="center" valign="middle">
+<br/>2 374,560</td>
+</tr>
+</table>
+
+</div>
+</div>
+<p>
+<br/>Cette décision entre en vigueur à compter du 1<sup>er</sup> janvier 2027.</p>
+</CONTENU>
+</BLOC_TEXTUEL>
+<LIENS>
+
+
+</LIENS>
+</ARTICLE>

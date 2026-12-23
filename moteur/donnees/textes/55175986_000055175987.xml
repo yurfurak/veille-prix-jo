@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ARTICLE>
+<META>
+<META_COMMUN>
+<ID>JORFARTI000055175987</ID>
+<ANCIEN_ID/>
+<ORIGINE>JORF</ORIGINE>
+<URL>article/JORF/ARTI/00/00/55/17/59/JORFARTI000055175987.xml</URL>
+<NATURE>Article</NATURE>
+</META_COMMUN>
+<META_SPEC>
+<META_ARTICLE>
+<NUM/>
+
+
+
+<MCS_ART/>
+
+<DATE_DEBUT>2999-01-01</DATE_DEBUT>
+<DATE_FIN>2999-01-01</DATE_FIN>
+
+
+<TYPE>AUTONOME</TYPE>
+
+
+</META_ARTICLE>
+</META_SPEC>
+</META>
+<CONTEXTE>
+<TEXTE cid="JORFTEXT000055175986" date_publi="2026-12-02" date_signature="2999-01-01" nature="AVIS" nor="SFHS2632212V" num="" num_parution_jo="0281">
+<TITRE_TXT c_titre_court="Avis divers" debut="2999-01-01" fin="2999-01-01" id_txt="JORFTEXT000055175986">Avis relatif aux prix des spécialités pharmaceutiques</TITRE_TXT>
+</TEXTE>
+</CONTEXTE>
+<VERSIONS>
+<VERSION etat="">
+<LIEN_ART debut="2999-01-01" etat="" fin="2999-01-01" id="JORFARTI000055175987" num="" origine="JORF"/>
+</VERSION>
+</VERSIONS>
+<SM>
+<CONTENU/>
+</SM>
+<BLOC_TEXTUEL>
+<CONTENU>
+<p>
+<br/>En application de la convention entre le comité économique des produits de santé et la société ADVICENNE, les prix des spécialités pharmaceutiques visées ci-dessous sont les suivants à compter du 1<sup>er</sup> février 2027 :</p>
+<div>
+<div align="center">
+
+<table border="1">
+<tr>
+<th>
+<br/>N° CIP</th>
+<th>
+<br/>Présentation</th>
+<th>
+<br/>PFHT</th>
+<th>
+<br/>PPTTC</th>
+</tr>
+<tr>
+<td align="center">
+<br/>34009 302 231 0 9</td>
+<td align="justify">
+<br/>SIBNAYAL 24 mEq (potassium) 847 mg/1582 mg, granulés à libération prolongée en sachet PET/alu/PEBD (B/60) (laboratoires ADVICENNE)</td>
+<td align="center">
+<br/>158,51 €</td>
+<td align="center">
+<br/>182,32 €</td>
+</tr>
+<tr>
+<td align="center">
+<br/>34009 302 230 8 6</td>
+<td align="justify">
+<br/>SIBNAYAL 8 mEq (potassium) 282 mg/527 mg, granulés à libération prolongée en sachet PET/alu/PEBD (B/60) (laboratoires ADVICENNE)</td>
+<td align="center">
+<br/>52,84 €</td>
+<td align="center">
+<br/>61,06 €</td>
+</tr>
+</table>
+
+</div>
+</div>
+</CONTENU>
+</BLOC_TEXTUEL>
+<LIENS/>
+</ARTICLE>
